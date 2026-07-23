@@ -63,37 +63,66 @@ async def poll_wb(context: ContextTypes.DEFAULT_TYPE) -> None:
     storage.save_state(state)
 
 
-async def _notify(context: ContextTypes.DEFAULT_TYPE, kind: str, item_id: str, item: dict) -> None:
+def _item_fields(kind: str, item: dict) -> dict:
     text = item.get("text", "")
     nm_id = item.get("nmId")
     product_name = (item.get("productDetails") or {}).get("productName")
     rating = item.get("productValuation") if kind == "review" else None
+    product_label = f"{product_name} (арт. {nm_id})" if product_name else (f"Артикул {nm_id}" if nm_id else None)
+    return {"text": text, "nm_id": nm_id, "product_name": product_name, "rating": rating, "product_label": product_label}
+
+
+def _format_message(kind: str, title: str, fields: dict) -> str:
+    meta = f"Оценка: {RATING_STARS.get(fields['rating'], fields['rating'])}\n" if fields["rating"] else ""
+    product_line = (
+        f"Товар: {fields['product_name']} (арт. {fields['nm_id']})\n"
+        if fields["product_name"]
+        else (f"Артикул: {fields['nm_id']}\n" if fields["nm_id"] else "")
+    )
+    return f"{title}\n{product_line}{meta}\n{fields['text']}"
+
+
+async def _notify(context: ContextTypes.DEFAULT_TYPE, kind: str, item_id: str, item: dict) -> None:
+    fields = _item_fields(kind, item)
 
     pending = context.application.bot_data["pending"]
     pending[_pending_key(kind, item_id)] = {
-        "text": text,
-        "rating": rating,
-        "product_name": f"{product_name} (арт. {nm_id})" if product_name else (f"Артикул {nm_id}" if nm_id else None),
+        "text": fields["text"],
+        "rating": fields["rating"],
+        "product_name": fields["product_label"],
     }
     if len(pending) > 2000:
         for stale_key in list(pending.keys())[: len(pending) - 2000]:
             del pending[stale_key]
     storage.save_pending(pending)
 
-    if kind == "review":
-        title = "🆕 Новый отзыв на Wildberries"
-        meta = f"Оценка: {RATING_STARS.get(rating, rating)}\n" if rating else ""
-    else:
-        title = "🆕 Новый вопрос на Wildberries"
-        meta = ""
-
-    product_line = f"Товар: {product_name} (арт. {nm_id})\n" if product_name else (f"Артикул: {nm_id}\n" if nm_id else "")
-    message = f"{title}\n{product_line}{meta}\n{text}"
+    title = "🆕 Новый отзыв на Wildberries" if kind == "review" else "🆕 Новый вопрос на Wildberries"
+    message = _format_message(kind, title, fields)
 
     keyboard = InlineKeyboardMarkup(
         [[InlineKeyboardButton("🤖 Сгенерировать ответ", callback_data=f"gen:{kind}:{item_id}")]]
     )
     await context.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=message, reply_markup=keyboard)
+
+
+async def _send_with_draft(context: ContextTypes.DEFAULT_TYPE, kind: str, item: dict) -> None:
+    fields = _item_fields(kind, item)
+
+    title = "📝 Отзыв на Wildberries" if kind == "review" else "📝 Вопрос на Wildberries"
+    message = _format_message(kind, title, fields)
+    await context.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=message)
+
+    draft = await asyncio.to_thread(
+        generate_reply,
+        kind,
+        fields["text"],
+        fields["rating"],
+        fields["product_label"],
+        YANDEX_API_KEY,
+        YANDEX_FOLDER_ID,
+        "Wildberries",
+    )
+    await context.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=f"✏️ Черновик ответа:\n\n{draft}")
 
 
 async def on_generate_click(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -154,6 +183,34 @@ async def cmd_week(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
 
 
+async def cmd_last20(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if str(update.effective_chat.id) != TELEGRAM_CHAT_ID:
+        return
+
+    wb: WBClient = context.application.bot_data["wb"]
+
+    await update.message.reply_text(
+        "Собираю последние 20 неотвеченных отзывов и 20 неотвеченных вопросов "
+        "и генерирую черновики ответов на каждый — это займёт пару минут…"
+    )
+
+    reviews = await wb.get_reviews(take=20)
+    questions = await wb.get_questions(take=20)
+
+    state = storage.load_state()
+    for review in reviews:
+        storage.mark_seen(state, "review", str(review["id"]))
+        await _send_with_draft(context, "review", review)
+    for question in questions:
+        storage.mark_seen(state, "question", str(question["id"]))
+        await _send_with_draft(context, "question", question)
+    storage.save_state(state)
+
+    await update.message.reply_text(
+        f"Готово: {len(reviews)} отзывов и {len(questions)} вопросов с черновиками ответов."
+    )
+
+
 def main() -> None:
     application = Application.builder().token(TELEGRAM_BOT_TOKEN).build()
     application.bot_data["wb"] = WBClient(WB_API_TOKEN)
@@ -161,6 +218,7 @@ def main() -> None:
 
     application.add_handler(CallbackQueryHandler(on_generate_click, pattern=r"^gen:"))
     application.add_handler(CommandHandler("week", cmd_week))
+    application.add_handler(CommandHandler("last20", cmd_last20))
     application.job_queue.run_repeating(poll_wb, interval=POLL_INTERVAL_SECONDS, first=5)
 
     log.info("Бот запущен, опрос Wildberries каждые %s сек.", POLL_INTERVAL_SECONDS)

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERIVA — спортивные комбинезоны для женщин, которые выбирают себя</title>
+<meta name="description" content="ERIVA — российский бренд женской спортивной одежды. Выразительные спортивные комбинезоны с юбками: функциональность, женственность и уверенность в каждом движении.">
+<meta name="keywords" content="ERIVA, спортивные комбинезоны, женская спортивная одежда, комбинезон с юбкой, фитнес одежда, зумба, джампинг-фитнес">
+<meta name="author" content="ERIVA">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eriva.example/"> <!-- TODO: заменить на реальный домен бренда -->
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERIVA">
+<meta property="og:title" content="ERIVA — Двигайся. Чувствуй. Выбирай себя.">
+<meta property="og:description" content="Спортивные комбинезоны ERIVA — функциональность, женственность и уверенность в каждом движении.">
+<meta property="og:image" content="https://eriva.example/assets/images/collection/signature-sunset.jpg"> <!-- TODO: заменить на реальный домен -->
+<meta property="og:url" content="https://eriva.example/"> <!-- TODO: заменить на реальный домен -->
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ERIVA — Двигайся. Чувствуй. Выбирай себя.">
+<meta name="twitter:description" content="Спортивные комбинезоны ERIVA — функциональность, женственность и уверенность в каждом движении.">
+
+<!-- Favicons -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon-192x192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#faf9f6">
+
+<link rel="stylesheet" href="css/style.css">
+
+<!-- JSON-LD: Organization / ClothingStore -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  "name": "ERIVA",
+  "description": "ERIVA — бренд женской спортивной одежды. Выразительные спортивные комбинезоны, объединяющие функциональность, продуманный силуэт и дизайнерские детали.",
+  "url": "https://eriva.example/",
+  "logo": "https://eriva.example/assets/images/eriva-logo.png",
+  "image": "https://eriva.example/assets/images/collection/signature-sunset.jpg",
+  "email": "mailto:info@eriva.example",
+  "sameAs": [
+    "https://www.pinterest.com/",
+    "https://vk.com/",
+    "https://www.instagram.com/",
+    "https://www.youtube.com/",
+    "https://t.me/"
+  ]
+}
+<!-- TODO: заменить url, email и ссылки sameAs на реальные адреса бренда перед публикацией -->
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a href="#hero" class="brand-logo" aria-label="ERIVA — на главную">
+      <img src="assets/images/eriva-logo.png" alt="ERIVA" width="230" height="82">
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+      <ul class="main-nav__list">
+        <li><a href="#hero">Главная</a></li>
+        <li><a href="#brand">О бренде</a></li>
+        <li><a href="#collection">Коллекция</a></li>
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#delivery">Доставка и оплата</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="#collection" class="btn btn--primary btn--sm site-header__cta">Смотреть коллекцию</a>
+      <button type="button" class="burger" id="burger-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<main id="main">
+
+  <!-- 2. HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__media" data-reveal>
+      <img src="assets/images/collection/signature-sunset.jpg" alt="Модель ERIVA в спортивном комбинезоне «Солнце-вставка» с открытой спинкой и юбкой-воланом" width="1100" height="1388" fetchpriority="high">
+      <span class="hero__badge" aria-hidden="true">Я выбираю себя</span>
+    </div>
+    <div class="container hero__content">
+      <p class="eyebrow" data-reveal>ERIVA · спортивная одежда для женщин</p>
+      <h1 data-reveal>Двигайся. Чувствуй. Выбирай себя.</h1>
+      <p class="hero__subtitle" data-reveal>Спортивные комбинезоны ERIVA — функциональность, женственность и уверенность в&nbsp;каждом движении.</p>
+      <div class="hero__actions" data-reveal>
+        <a href="#collection" class="btn btn--primary">Смотреть коллекцию</a>
+        <a href="#brand" class="btn btn--ghost">Узнать о бренде</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. О БРЕНДЕ -->
+  <section class="section" id="brand">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">О бренде</p>
+        <h2>ERIVA — спорт, в котором хочется остаться собой</h2>
+      </div>
+      <div class="brand-grid">
+        <p class="brand-text" data-reveal>
+          ERIVA создаёт спортивную одежду для женщин, которые хотят оставаться женственными, заметными
+          и уверенными даже во время самых интенсивных тренировок. Наши комбинезоны объединяют
+          спортивную функциональность, продуманный силуэт и необычные дизайнерские решения — юбки, воланы,
+          контрастные вставки и смелые принты, которые не спрячешь в раздевалке.
+        </p>
+      </div>
+
+      <div class="advantages" id="advantages">
+        <div class="advantage-card" data-reveal>
+          <span class="advantage-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 6c3 4 3 8 0 12-3 4-3 8 0 12-3 4-3 8 0 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M10 24h6M32 24h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Свобода движения</h3>
+          <p>Крой и эластичные ткани не сковывают тело в самых активных тренировках.</p>
+        </div>
+        <div class="advantage-card" data-reveal>
+          <span class="advantage-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 8l4.5 9.2L38 18.7l-7 6.9 1.7 9.6L24 30.8l-8.7 4.4L17 25.6l-7-6.9 9.5-1.5L24 8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Выразительный дизайн</h3>
+          <p>Яркие принты, воланы и асимметрия — спортивный образ, который хочется показать.</p>
+        </div>
+        <div class="advantage-card" data-reveal>
+          <span class="advantage-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M14 10c8 4 12 4 20 0-2 10 2 18-6 26l-4 4-4-4c-8-8-4-16-6-26z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Продуманный силуэт</h3>
+          <p>Вставки, линии кроя и юбки подчёркивают фигуру и добавляют уверенности.</p>
+        </div>
+        <div class="advantage-card" data-reveal>
+          <span class="advantage-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="2.5"/><path d="M24 9v0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M17 24a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Спорт как выбор себя</h3>
+          <p>Каждая тренировка в ERIVA — это время, которое женщина посвящает себе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. КОЛЛЕКЦИЯ -->
+  <section class="section section--alt" id="collection">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Коллекция</p>
+        <h2>Комбинезоны и комплекты ERIVA</h2>
+        <p class="section-desc">
+          ERIVA Essential — лаконичные базовые модели. ERIVA Signature — оригинальные модели
+          с юбками, воланами и яркими деталями. ERIVA Plus — модели с продуманной посадкой
+          для расширенной размерной сетки.
+        </p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Фильтр коллекции" data-reveal>
+        <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">Все модели</button>
+        <button class="filter-btn" type="button" data-filter="essential" role="tab" aria-selected="false">ERIVA Essential</button>
+        <button class="filter-btn" type="button" data-filter="signature" role="tab" aria-selected="false">ERIVA Signature</button>
+        <button class="filter-btn" type="button" data-filter="plus" role="tab" aria-selected="false">ERIVA Plus</button>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+
+        <article class="product-card" data-category="essential" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/essential-citrine.jpg" alt="Комплект ERIVA Citrine: топ-борцовка и юбка-шорты с лаймово-чёрным принтом тай-дай" width="255" height="810" loading="lazy">
+            <span class="product-card__tag">ERIVA Essential</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комплект Citrine</h3>
+            <p class="product-card__desc">Топ-борцовка и юбка-шорты из ткани с ярким принтом тай-дай. Контрастные боковые вставки визуально сужают талию, юбка спереди короче — для свободы движения, а сзади надёжно закрывает.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> лайм / чёрный (тай-дай)</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> уточняются <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="signature" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/signature-sunset.jpg" alt="Комбинезон ERIVA «Солнце-вставка», вид спереди и сзади, с открытой спинкой" width="1100" height="1388" loading="lazy">
+            <span class="product-card__tag">ERIVA Signature</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комбинезон «Солнце-вставка»</h3>
+            <p class="product-card__desc">Комбинезон на молнии со стойкой, открытой спинкой и асимметричной юбкой-воланом. Яркий абстрактный принт в закатных тонах.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> синий / фиолетовый / оранжевый</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> уточняются <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="signature" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/signature-neon.jpg" alt="Комбинезон ERIVA Neon Pink с розово-лаймовой окантовкой и юбкой-запах" width="575" height="885" loading="lazy">
+            <span class="product-card__tag">ERIVA Signature</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комбинезон Neon Pink</h3>
+            <p class="product-card__desc">Приталенный крой-борцовка с контрастной окантовкой неоново-розовым и лаймовым. Юбка-запах поверх коротких шорт.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> чёрный / розовый / лайм</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> уточняются <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="signature" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/signature-violet.jpg" alt="Комбинезон ERIVA Violet с рукавами реглан и юбкой, завязанной на бедре" width="485" height="640" loading="lazy">
+            <span class="product-card__tag">ERIVA Signature</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комбинезон Violet</h3>
+            <p class="product-card__desc">Рукава реглан с цветными вставками, стойка на молнии, юбка-запах, завязанная узлом на бедре.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> чёрный / фиолетовый</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> уточняются <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="signature" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/signature-marble.jpg" alt="Комбинезон ERIVA Marble с горловиной-халтер и многоярусной юбкой-воланом" width="450" height="812" loading="lazy">
+            <span class="product-card__tag">ERIVA Signature</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комбинезон Marble</h3>
+            <p class="product-card__desc">Горловина-халтер, многоярусная юбка-волан и мраморный принт в розово-сине-фиолетовых тонах.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> фиолетовый / розовый / синий</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> уточняются <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="plus" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/plus-orchid.jpg" alt="Комбинезон ERIVA Plus Orchid на модели расширенного размера с многослойной сетчатой юбкой" width="575" height="720" loading="lazy">
+            <span class="product-card__tag">ERIVA Plus</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комбинезон Orchid</h3>
+            <p class="product-card__desc">Контрастные фиолетовые вставки по бокам визуально сужают силуэт, вертикальные линии вытягивают, многослойная сетчатая юбка добавляет лёгкости.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> чёрный / фиолетовый</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> расширенная размерная сетка, уточняется <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="plus" data-reveal>
+          <div class="product-card__media">
+            <img src="assets/images/collection/plus-citrine.jpg" alt="Комбинезон ERIVA Plus Citrine на модели расширенного размера с сетчатыми вставками и принтом тай-дай" width="575" height="675" loading="lazy">
+            <span class="product-card__tag">ERIVA Plus</span>
+          </div>
+          <div class="product-card__body">
+            <h3>Комбинезон Citrine</h3>
+            <p class="product-card__desc">Тёмные сетчатые вставки на рукавах и по бокам стройнят фигуру, удлинённые шорты корректируют, яркий принт тай-дай задаёт настроение.</p>
+            <p class="product-card__meta"><strong>Цвет:</strong> лайм / чёрный</p>
+            <p class="product-card__meta"><strong>Размеры:</strong> расширенная размерная сетка, уточняется <!-- TODO: указать размерную сетку --></p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Скоро в продаже</span>
+              <button type="button" class="btn btn--outline btn--sm">Узнать о старте продаж</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="product-grid__empty" id="product-grid-empty" hidden>В этой категории пока нет моделей.</p>
+    </div>
+  </section>
+
+  <!-- 5. ФИРМЕННЫЕ ОСОБЕННОСТИ -->
+  <section class="section" id="details">
+    <div class="container details">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Фирменные особенности</p>
+        <h2>Как устроены комбинезоны ERIVA</h2>
+      </div>
+      <div class="details__grid">
+        <div class="details__media" data-reveal>
+          <img src="assets/images/features-detail.jpg" alt="Три ракурса комбинезона ERIVA с указанием конструктивных особенностей: боковые вставки, юбка спереди и сзади, скульптурные линии" width="1400" height="924" loading="lazy">
+        </div>
+        <div class="details__list" data-reveal>
+          <ul class="callout-list">
+            <li><span>01</span>Контрастные боковые вставки визуально сужают талию</li>
+            <li><span>02</span>Юбка спереди короче — для свободы движения</li>
+            <li><span>03</span>Юбка сзади надёжно закрывает</li>
+            <li><span>04</span>Скульптурные линии кроя формируют красивый силуэт</li>
+          </ul>
+          <ul class="feature-list">
+            <li>Комбинезон как цельный спортивный образ — без лишних деталей в примерочной</li>
+            <li>Юбки, воланы и декоративные элементы в каждой модели Signature</li>
+            <li>Шорты разной длины — под тип тренировки и посадку</li>
+            <li>Поддержка, комфорт и свобода движения в одном крое</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ДЛЯ РАЗНЫХ ВИДОВ АКТИВНОСТИ -->
+  <section class="section section--alt" id="activities">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Активности</p>
+        <h2>Для разных видов активности</h2>
+        <p class="section-desc">Комбинезоны и комплекты ERIVA подходят для динамичных тренировок, где важны и свобода движения, и красивый вид.</p>
+      </div>
+      <div class="activities__layout">
+        <ul class="activity-tags" data-reveal>
+          <li>Джампинг-фитнес</li>
+          <li>Зумба</li>
+          <li>Степ-аэробика</li>
+          <li>Танцевальные тренировки</li>
+          <li>Фитнес</li>
+          <li>Пилатес</li>
+        </ul>
+        <figure class="activity-video" data-reveal>
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="assets/video/eriva-lime-set-poster.jpg"
+            aria-label="Комплект ERIVA Citrine в движении">
+            <source src="assets/video/eriva-lime-set.mp4" type="video/mp4">
+          </video>
+          <figcaption>Комплект ERIVA Citrine в движении — юбка сохраняет форму и свободу шага.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. МИССИЯ -->
+  <section class="mission">
+    <div class="container mission__inner" data-reveal>
+      <p class="eyebrow eyebrow--light">Миссия</p>
+      <h2>ERIVA — это не просто одежда для спорта.<br>Это движение к себе.</h2>
+      <p>
+        Это время, которое женщина оставляет только для себя. Уверенность, которая начинается с удобной
+        и красивой одежды. Удовольствие от движения — и возможность оставаться собой даже в самой
+        интенсивной тренировке.
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. ДОСТАВКА И ОПЛАТА + FAQ -->
+  <section class="section" id="delivery">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Доставка и оплата</p>
+        <h2>Как оформить и получить заказ</h2>
+      </div>
+
+      <div class="delivery-grid">
+        <div class="delivery-card" data-reveal>
+          <h3>Доставка</h3>
+          <ul>
+            <li>Доставка осуществляется в пункты выдачи заказов ОЗОН.</li>
+            <li>После оформления заказа вы получите информацию о сроках и выбранном ПВЗ.</li>
+            <li>Стоимость и срок доставки рассчитываются при оформлении заказа.</li>
+          </ul>
+        </div>
+        <div class="delivery-card" data-reveal>
+          <h3>Способы оплаты</h3>
+          <p>Доступные способы оплаты будут указаны при оформлении заказа.</p>
+        </div>
+      </div>
+
+      <div class="faq" data-reveal>
+        <h3>Частые вопросы</h3>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Как выбрать размер?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <!-- TODO: заменить на реальную таблицу размеров и рекомендации бренда -->
+            <p>Размерная сетка ERIVA уточняется и будет опубликована перед стартом продаж.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Можно ли примерить изделие?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <!-- TODO: заменить на реальные условия примерки бренда -->
+            <p>Условия примерки уточняются. Раздел будет обновлён перед запуском продаж.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Как отследить заказ?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>После оформления заказа вы получите информацию о статусе доставки и выбранном пункте выдачи ОЗОН.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Возможен ли возврат?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <!-- TODO: заменить на реальные условия возврата бренда -->
+            <p>Условия возврата уточняются и будут опубликованы перед стартом продаж.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">
+            Когда появятся новые модели?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p>Следите за обновлениями коллекции в разделе «Коллекция» и в социальных сетях ERIVA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ОТЗЫВЫ -->
+  <section class="section section--alt" id="reviews">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Отзывы</p>
+        <h2>Что говорят о ERIVA</h2>
+        <p class="section-desc">Бренд только начинает путь — карточки ниже показывают, как будут оформлены отзывы после старта продаж.</p>
+      </div>
+
+      <div class="reviews-track" data-reveal>
+        <article class="review-card">
+          <span class="review-card__badge">Пример оформления</span>
+          <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+          <p class="review-card__text">Здесь будет текст отзыва покупательницы о посадке, ткани и впечатлениях от модели ERIVA.</p>
+          <p class="review-card__author">Имя, город</p>
+        </article>
+        <article class="review-card">
+          <span class="review-card__badge">Пример оформления</span>
+          <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+          <p class="review-card__text">Здесь будет текст отзыва покупательницы о посадке, ткани и впечатлениях от модели ERIVA.</p>
+          <p class="review-card__author">Имя, город</p>
+        </article>
+        <article class="review-card">
+          <span class="review-card__badge">Пример оформления</span>
+          <div class="review-card__stars" aria-hidden="true">★★★★★</div>
+          <p class="review-card__text">Здесь будет текст отзыва покупательницы о посадке, ткани и впечатлениях от модели ERIVA.</p>
+          <p class="review-card__author">Имя, город</p>
+        </article>
+        <article class="review-card review-card--empty">
+          <span class="review-card__badge">Свободная карточка</span>
+          <p class="review-card__text">Место для нового реального отзыва. Замените этот блок после публикации.</p>
+        </article>
+      </div>
+      <!-- TODO: заменить демонстрационные карточки реальными отзывами покупательниц -->
+    </div>
+  </section>
+
+  <!-- 10. ПОДПИСКА И СОЦСЕТИ -->
+  <section class="community">
+    <div class="container community__inner" data-reveal>
+      <h2>Следите за рождением ERIVA</h2>
+      <p>Первыми узнавайте о новых моделях, съёмках и старте продаж.</p>
+      <ul class="social-list">
+        <li>
+          <!-- TODO: заменить на реальную ссылку Pinterest -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA в Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9l1.3-5.6s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-1 3.7-.3 1.1.5 2 1.6 2 1.9 0 3.2-2.4 3.2-5.3 0-2.2-1.5-3.8-4.2-3.8-3.1 0-5 2.3-5 4.8 0 .9.3 1.5.7 2 .2.2.2.3.1.6l-.3 1c-.1.3-.3.4-.6.3-1.5-.6-2.2-2.3-2.2-4.1 0-3.1 2.6-6.8 7.7-6.8 4.1 0 6.8 3 6.8 6.1 0 4.2-2.3 7.3-5.8 7.3-1.2 0-2.2-.6-2.6-1.4l-.7 2.9c-.3 1-.9 2.2-1.4 3 1 .3 2.1.5 3.2.5 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- TODO: заменить на реальную ссылку ВКонтакте -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA ВКонтакте">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 17.4c-4.9 0-7.7-3.4-7.9-9h2.5c.1 4.1 1.9 5.8 3.3 6.2v-6.2h2.4v3.6c1.4-.1 2.8-1.6 3.3-3.6h2.3c-.4 2.4-2.1 4-3.3 4.6 1.2.5 3.1 1.9 3.8 4.4h-2.6c-.5-1.9-2-3.4-4-3.6v3.6h-.3c-.5 0-1-.03-1.5-.1z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- TODO: заменить на реальную ссылку Instagram -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA в Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- TODO: заменить на реальную ссылку YouTube -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA на YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5l5 2.5-5 2.5z"/></svg>
+          </a>
+        </li>
+        <li>
+          <!-- TODO: заменить на реальную ссылку Telegram -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA в Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L2.5 11.3c-.9.4-.9 1.5.1 1.8l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.4-2.5 4.5 3.3c.8.6 1.9.2 2.1-.8l3-16.4c.2-1-.8-1.7-1.7-1.3zM8 14l9.5-6.9L9.9 15l-.3 3.3z" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </li>
+      </ul>
+      <p class="social-footnote">Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- 11. КОНТАКТЫ И ПОДВАЛ -->
+<footer class="site-footer" id="contacts">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img src="assets/images/eriva-logo.png" alt="ERIVA" width="170" height="60">
+      <p>ERIVA — спортивные комбинезоны для женщин, которые выбирают себя.</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="#hero">Главная</a>
+      <a href="#brand">О бренде</a>
+      <a href="#collection">Коллекция</a>
+      <a href="#delivery">Доставка и оплата</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+
+    <div class="site-footer__contacts">
+      <p><a href="mailto:info@eriva.example">info@eriva.example</a></p> <!-- TODO: заменить на реальный e-mail бренда -->
+      <p>
+        <a href="#">Политика конфиденциальности</a> <!-- TODO: ссылка на документ -->
+      </p>
+      <p>
+        <a href="#">Публичная оферта</a> <!-- TODO: ссылка на документ -->
+      </p>
+      <p>
+        <a href="#">Возврат</a> <!-- TODO: ссылка на документ -->
+      </p>
+    </div>
+
+    <ul class="site-footer__social">
+      <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA в Pinterest">Pinterest</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA ВКонтакте">ВКонтакте</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA в Instagram">Instagram</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA на YouTube">YouTube</a></li>
+      <li><a href="#" target="_blank" rel="noopener noreferrer" aria-label="ERIVA в Telegram">Telegram</a></li>
+    </ul>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© <span id="year"></span> ERIVA. Все права защищены.</p>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7h4v7h6v-7h4z"/></svg>
+</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>

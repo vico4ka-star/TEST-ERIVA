@@ -110,7 +110,7 @@ async def _send_with_draft(context: ContextTypes.DEFAULT_TYPE, kind: str, item: 
 
     title = "📝 Отзыв на Wildberries" if kind == "review" else "📝 Вопрос на Wildberries"
     message = _format_message(kind, title, fields)
-    await context.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=message)
+    sent = await context.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=message)
 
     draft = await asyncio.to_thread(
         generate_reply,
@@ -122,7 +122,11 @@ async def _send_with_draft(context: ContextTypes.DEFAULT_TYPE, kind: str, item: 
         YANDEX_FOLDER_ID,
         "Wildberries",
     )
-    await context.bot.send_message(chat_id=TELEGRAM_CHAT_ID, text=f"✏️ Черновик ответа:\n\n{draft}")
+    await context.bot.send_message(
+        chat_id=TELEGRAM_CHAT_ID,
+        text=f"✏️ Черновик ответа:\n\n{draft}",
+        reply_to_message_id=sent.message_id,
+    )
 
 
 async def on_generate_click(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -134,12 +138,13 @@ async def on_generate_click(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     if item is None:
         await query.message.reply_text(
             "Не нашёл текст этого отзыва/вопроса (бот перезапускался?). "
-            "Дождитесь следующего уведомления."
+            "Дождитесь следующего уведомления.",
+            reply_to_message_id=query.message.message_id,
         )
         return
 
     await query.edit_message_reply_markup(reply_markup=None)
-    await query.message.reply_text("Генерирую ответ…")
+    await query.message.reply_text("Генерирую ответ…", reply_to_message_id=query.message.message_id)
 
     draft = await asyncio.to_thread(
         generate_reply,
@@ -151,7 +156,10 @@ async def on_generate_click(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         YANDEX_FOLDER_ID,
         "Wildberries",
     )
-    await query.message.reply_text(f"✏️ Черновик ответа:\n\n{draft}")
+    await query.message.reply_text(
+        f"✏️ Черновик ответа:\n\n{draft}",
+        reply_to_message_id=query.message.message_id,
+    )
 
 
 async def cmd_week(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

@@ -2,6 +2,8 @@ import asyncio
 import logging
 import os
 from datetime import datetime, timedelta, timezone
+from datetime import time as dtime
+from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
@@ -21,7 +23,9 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 WB_API_TOKEN = os.environ["WB_API_TOKEN"]
 YANDEX_API_KEY = os.environ["YANDEX_API_KEY"]
 YANDEX_FOLDER_ID = os.environ["YANDEX_FOLDER_ID"]
-POLL_INTERVAL_SECONDS = int(os.environ.get("POLL_INTERVAL_SECONDS", "300"))
+DIGEST_HOUR = int(os.environ.get("DIGEST_HOUR", "12"))
+DIGEST_MINUTE = int(os.environ.get("DIGEST_MINUTE", "0"))
+DIGEST_TIMEZONE = os.environ.get("DIGEST_TIMEZONE", "Europe/Moscow")
 
 RATING_STARS = {1: "⭐", 2: "⭐⭐", 3: "⭐⭐⭐", 4: "⭐⭐⭐⭐", 5: "⭐⭐⭐⭐⭐"}
 
@@ -227,9 +231,10 @@ def main() -> None:
     application.add_handler(CallbackQueryHandler(on_generate_click, pattern=r"^gen:"))
     application.add_handler(CommandHandler("week", cmd_week))
     application.add_handler(CommandHandler("last20", cmd_last20))
-    application.job_queue.run_repeating(poll_wb, interval=POLL_INTERVAL_SECONDS, first=5)
+    digest_time = dtime(hour=DIGEST_HOUR, minute=DIGEST_MINUTE, tzinfo=ZoneInfo(DIGEST_TIMEZONE))
+    application.job_queue.run_daily(poll_wb, time=digest_time)
 
-    log.info("Бот запущен, опрос Wildberries каждые %s сек.", POLL_INTERVAL_SECONDS)
+    log.info("Бот запущен, ежедневная проверка Wildberries в %02d:%02d (%s).", DIGEST_HOUR, DIGEST_MINUTE, DIGEST_TIMEZONE)
     application.run_polling()
 
 
